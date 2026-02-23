@@ -9,9 +9,9 @@ from pydantic import BaseModel
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
 
+from app.core.logging_config import logger
 from app.core.settings import get_settings
-from app.kafka.producer import KafkaProducer
-from app.utils.logging_config import logger
+from app.modules.kafka.producer import KafkaProducer
 from app.utils.utils import parse_object_id
 
 settings = get_settings()

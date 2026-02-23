@@ -6,8 +6,8 @@ from fastapi.encoders import jsonable_encoder
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
+from app.core.logging_config import logger
 from app.core.settings import get_settings
-from app.utils.logging_config import logger
 
 settings = get_settings()
 

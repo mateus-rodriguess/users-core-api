@@ -2,18 +2,18 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, status
 
-from app.api.dependencies import (
-    DatabaseDependence,
-    KafkaProducerDependence,
-    ObjectIdDependence,
-)
-from app.api.endpoints.user.user_model import (
+from app.modules.user.application.service import UserService
+from app.modules.user.domain.repository import UserRepository
+from app.modules.user.infrastructure.model import (
     UserCreate,
     UserResponseData,
     UsersResponseData,
 )
-from app.api.endpoints.user.user_repository import UserRepository
-from app.api.endpoints.user.user_service import UserService
+from app.shared.dependencies import (
+    DatabaseDependence,
+    KafkaProducerDependence,
+    ObjectIdDependence,
+)
 
 user_module = APIRouter()
 

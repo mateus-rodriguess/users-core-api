@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from app.api.endpoints.user.user import user_module
+from app.modules.user.user import user_module
 
 user_router = APIRouter()
 

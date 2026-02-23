@@ -25,7 +25,6 @@ package = true
 python_version = "3.12"
 files = ["app"]
 strict = true
-ignore_missing_imports = true
 show_error_codes = true
 pretty = true
 cache_dir = ".mypy_cache"
@@ -35,15 +34,48 @@ plugins = ['pydantic.mypy']
 ignore_missing_imports = true
 follow_imports = false
 
+[[tool.mypy.overrides]]
+module = ["aiokafka.*"]
+ignore_missing_imports = true
+
 [tool.ruff]
 target-version = "py312"
 src = ["app"]
 fix = true
-show-fixes = true
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
 ignore = ["E501"]
+fixable = ["ALL"]
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]

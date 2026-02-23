@@ -2,7 +2,7 @@ import uuid
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from app.core.middlewares.request_context import request_id_ctx
+from app.shared.middlewares.request_context import request_id_ctx
 
 
 class RequestIdMiddleware:

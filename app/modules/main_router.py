@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routers.user import user_router
+from app.modules.user.presentation.router import user_router
 
 router = APIRouter()
 

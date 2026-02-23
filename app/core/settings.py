@@ -25,6 +25,7 @@ def _get_environment() -> Literal["local", "staging", "production"]:
 
 
 ENVIRONMENT = _get_environment()
+debug = ENVIRONMENT == "local"
 
 
 def parse_cors(value: Any) -> list[str] | str:
@@ -48,7 +49,7 @@ class Settings(BaseSettings):
     VERSION: str = "0.0.1"
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: Literal["local", "staging", "production"] = ENVIRONMENT
-    DEBUG: bool = ENVIRONMENT == "local"
+    DEBUG: bool = debug
     DOMAIN: str = "localhost"
     DESCRIPTION: str = description
     DESCRIPTION_AUTH: str = description_auth

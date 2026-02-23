@@ -5,17 +5,17 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import ORJSONResponse
 from starlette.middleware.cors import CORSMiddleware
 
-from app.api.dependencies import lifespan
-from app.api.routers.main_router import router as api_router
-from app.core.middlewares.exception_handler import (
+from app.core.logging_config import setup_logging
+from app.core.settings import get_settings
+from app.modules.main_router import router as api_router
+from app.shared.dependencies import lifespan
+from app.shared.middlewares.exception_handler import (
     ExceptionHandlerMiddleware,
     validate_error_exception_handler,
 )
-from app.core.middlewares.request_id import RequestIdMiddleware
-from app.core.middlewares.utils_header import header_utils
-from app.core.settings import get_settings
+from app.shared.middlewares.request_id import RequestIdMiddleware
+from app.shared.middlewares.utils_header import header_utils
 from app.utils.indentifier import custom_generate_unique_id
-from app.utils.logging_config import setup_logging
 
 setup_logging(log_level="DEBUG")
 

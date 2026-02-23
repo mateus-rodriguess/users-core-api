@@ -3,8 +3,8 @@ import sys
 
 from colorlog import ColoredFormatter
 
-from app.core.middlewares.request_context import request_id_ctx
 from app.core.settings import get_settings
+from app.shared.middlewares.request_context import request_id_ctx
 
 LOG_FORMAT = (
     "%(log_color)s%(asctime)s | "
@@ -45,7 +45,7 @@ def setup_logging(log_level: str = "INFO") -> logging.Logger:
     root_logger.setLevel(log_level)
     root_logger.handlers.clear()
     root_logger.addHandler(handler)
-
+    print(f"Logging configured with levefl: {settings.ENVIRONMENT}")
     if settings.ENVIRONMENT == "production":
         logging.getLogger("pymongo").setLevel(logging.WARNING)
         logging.getLogger("urllib3").setLevel(logging.WARNING)

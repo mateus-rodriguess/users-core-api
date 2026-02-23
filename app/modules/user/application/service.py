@@ -4,10 +4,13 @@ from typing import Any
 from bson import ObjectId
 from fastapi import HTTPException, status
 
-from app.api.dependencies import ProducerPort
-from app.api.endpoints.user.events.user_created import UserCreatedEvent
-from app.api.endpoints.user.user_model import UserCreate
-from app.api.endpoints.user.user_repository import UserRepository
+from app.modules.user.domain.repository import UserRepository
+from app.modules.user.events.user_created import (
+    UserCreatedEvent,
+    UserCreatedEventData,
+)
+from app.modules.user.infrastructure.model import UserCreate
+from app.shared.dependencies import ProducerPort
 
 
 class UserService:
@@ -38,11 +41,13 @@ class UserService:
         result = await self.repository.create_user(user)
 
         event = UserCreatedEvent(
-            user_id=str(result.get("_id")),
-            email=data.email,
-            first_name=data.first_name,
-            last_name=data.last_name,
             occurred_at=datetime.datetime.now(datetime.UTC),
+            data=UserCreatedEventData(
+                user_id=str(result.get("_id")),
+                first_name=data.first_name,
+                last_name=data.last_name,
+                email=data.email,
+            ),
         )
 
         await kafkaProducer.send(topic="user.created.v1", value=event)
