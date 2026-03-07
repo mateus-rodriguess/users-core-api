@@ -45,8 +45,7 @@ def setup_logging(log_level: str = "INFO") -> logging.Logger:
     root_logger.setLevel(log_level)
     root_logger.handlers.clear()
     root_logger.addHandler(handler)
-    print(f"Logging configured with levefl: {settings.ENVIRONMENT}")
-    if settings.ENVIRONMENT == "production":
+    if settings.ENVIRONMENT != "production":
         logging.getLogger("pymongo").setLevel(logging.WARNING)
         logging.getLogger("urllib3").setLevel(logging.WARNING)
         logging.getLogger("aiokafka").setLevel(logging.WARNING)

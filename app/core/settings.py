@@ -64,8 +64,12 @@ class Settings(BaseSettings):
     ] = []
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 10 * 24 * 60  # 10 days
+
+    SESSION_TTL: int = 60 * 60 * 8  # 8h
+
     KAFKA_URL: str
     MONGODB_URL: str
+    REDIS_URL: str
 
 
 @cache

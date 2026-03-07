@@ -27,3 +27,8 @@ class UsersResponseData(BaseModel):
 
 class UserResponseData(BaseModel):
     data: UserResponse | None
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
